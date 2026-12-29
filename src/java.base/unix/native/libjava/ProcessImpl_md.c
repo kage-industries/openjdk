@@ -584,7 +584,12 @@ spawnChild(JNIEnv *env, jobject process, ChildStuff *c, const char *helperpath) 
         }
     }
 
+#ifdef __BIONIC__
+    /* Never reached, see forkAndExec. */
+    rval = ENOSYS;
+#else
     rval = posix_spawn(&resultPid, helperpath, 0, 0, (char * const *) hlpargs, environ);
+#endif
 
     if (rval != 0) {
         return -1;
@@ -716,6 +721,12 @@ Java_java_lang_ProcessImpl_forkAndExec(JNIEnv *env,
     childenv[0] = childenv[1] = -1;
     // Reset errno to protect against bogus error messages
     errno = 0;
+
+#ifdef __BIONIC__
+    /* Android has posix_spawn() only since version 9, and does not let apps run
+     * jspawnhelper from their own files. */
+    if (mode == MODE_POSIX_SPAWN) mode = MODE_VFORK;
+#endif
 
     if ((c = NEW(ChildStuff, 1)) == NULL) return -1;
     c->argv = NULL;

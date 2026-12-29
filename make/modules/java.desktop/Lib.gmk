@@ -37,7 +37,8 @@ $(call FillFindCache, $(wildcard $(TOPDIR)/src/java.desktop/*/native))
 include lib/AwtLibraries.gmk
 include lib/ClientLibraries.gmk
 
-ifeq ($(call isTargetOs, aix), false)
+# Android has no ALSA to build this with.
+ifeq ($(call isTargetOs, aix)+$(filter bionic, $(OPENJDK_TARGET_LIBC)), false+)
   ##############################################################################
   # Build libjsound
   ##############################################################################

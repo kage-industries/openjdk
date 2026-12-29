@@ -29,6 +29,22 @@
 #include <ctype.h>
 #include <locale.h>
 #include <langinfo.h>
+
+#ifdef __BIONIC__
+
+/* Text is always UTF-8 on Android, so there is nothing to convert. */
+int
+convertUtf8ToPlatformString(char* utf8_str, int utf8_len, char* platform_str, int platform_len) {
+    if (utf8_len >= platform_len) {
+        return -1;
+    }
+    (void)memcpy(platform_str, utf8_str, utf8_len);
+    platform_str[utf8_len] = 0;
+    return utf8_len;
+}
+
+#else
+
 #include <iconv.h>
 
 /* Routines to convert back and forth between Platform Encoding and UTF-8 */
@@ -158,3 +174,5 @@ convertUtf8ToPlatformString(char* utf8_str, int utf8_len, char* platform_str, in
     }
     return utf8ToPlatform(utf8_str, utf8_len, platform_str, platform_len);
 }
+
+#endif /* __BIONIC__ */

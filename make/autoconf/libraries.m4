@@ -74,8 +74,8 @@ AC_DEFUN_ONCE([LIB_DETERMINE_DEPENDENCIES],
     NEEDS_LIB_FREETYPE=true
   fi
 
-  # Check if alsa is needed
-  if test "x$OPENJDK_TARGET_OS" = xlinux; then
+  # Check if alsa is needed. Android has another sound system.
+  if test "x$OPENJDK_TARGET_OS" = xlinux && test "x$OPENJDK_TARGET_LIBC" != xbionic; then
     NEEDS_LIB_ALSA=true
   else
     NEEDS_LIB_ALSA=false
@@ -136,8 +136,8 @@ AC_DEFUN_ONCE([LIB_SETUP_LIBRARIES],
     BASIC_JVM_LIBS="$BASIC_JVM_LIBS $LIBPTHREAD"
   fi
 
-  # librt - for timers (timer_* functions)
-  if test "x$OPENJDK_TARGET_OS" = xlinux; then
+  # librt - for timers (timer_* functions). Android has them in libc.
+  if test "x$OPENJDK_TARGET_OS" = xlinux && test "x$OPENJDK_TARGET_LIBC" != xbionic; then
     BASIC_JVM_LIBS="$BASIC_JVM_LIBS -lrt"
   fi
 
@@ -187,8 +187,8 @@ AC_DEFUN_ONCE([LIB_SETUP_MISC_LIBS],
   AC_SUBST(LIBDL)
   LIBS="$save_LIBS"
 
-  # Setup posix pthread support
-  if test "x$OPENJDK_TARGET_OS" != "xwindows"; then
+  # Setup posix pthread support. Android has it in libc.
+  if test "x$OPENJDK_TARGET_OS" != "xwindows" && test "x$OPENJDK_TARGET_LIBC" != xbionic; then
     LIBPTHREAD="-lpthread"
   else
     LIBPTHREAD=""

@@ -282,6 +282,12 @@ static int ParseLocale(JNIEnv* env, int cat, char ** std_language, char ** std_s
      * (e.g., the C or POSIX locales); we use the default ISO 8859-1
      * converter for such locales.
      */
+#ifdef __BIONIC__
+    /* Text is always UTF-8 on Android, also when no locale is set. */
+    if (std_encoding != NULL) {
+        *std_encoding = "UTF-8";
+    }
+#else
     if (std_encoding != NULL) {
         /* OK, not so reliable - nl_langinfo() gives wrong answers on
          * Euro locales, in particular. */
@@ -351,6 +357,7 @@ static int ParseLocale(JNIEnv* env, int cat, char ** std_language, char ** std_s
         }
 #endif
     }
+#endif /* __BIONIC__ */
 
     free(temp);
     free(encoding_variant);

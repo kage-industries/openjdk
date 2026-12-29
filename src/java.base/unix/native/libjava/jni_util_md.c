@@ -31,7 +31,12 @@
 #include "jni_util.h"
 #include "dlfcn.h"
 
-#if defined(LINUX) && (defined(_GNU_SOURCE) || \
+#ifdef __BIONIC__
+/* With _GNU_SOURCE, Android's headers offer the GNU strerror_r under this name. This
+ * is the POSIX one, which returns an int. */
+extern int posix_strerror_r(int, char *, size_t) __asm__("strerror_r");
+#define strerror_r(a, b, c) posix_strerror_r((a), (b), (c))
+#elif defined(LINUX) && (defined(_GNU_SOURCE) || \
          (defined(_POSIX_C_SOURCE) && _POSIX_C_SOURCE < 200112L \
              && defined(_XOPEN_SOURCE) && _XOPEN_SOURCE < 600))
 extern int __xpg_strerror_r(int, char *, size_t);

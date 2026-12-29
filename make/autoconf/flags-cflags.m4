@@ -64,7 +64,10 @@ AC_DEFUN([FLAGS_SETUP_SHARED_LIBS],
       SHARED_LIBRARY_FLAGS='-shared'
       SET_EXECUTABLE_ORIGIN='-Wl,-rpath,\$$ORIGIN[$]1'
       if test "x$OPENJDK_TARGET_OS" = xlinux; then
-        SET_EXECUTABLE_ORIGIN="$SET_EXECUTABLE_ORIGIN -Wl,--disable-new-dtags"
+        # Android only knows the new RUNPATH.
+        if test "x$OPENJDK_TARGET_LIBC" != xbionic; then
+          SET_EXECUTABLE_ORIGIN="$SET_EXECUTABLE_ORIGIN -Wl,--disable-new-dtags"
+        fi
       fi
       SET_SHARED_LIBRARY_NAME='-Wl,-soname=[$]1'
 

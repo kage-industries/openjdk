@@ -66,6 +66,14 @@ ifeq ($(call isTargetOs, windows macosx linux), false)
   MODULES_FILTER += jdk.jpackage
 endif
 
+# The debuggers and the modules that need them don't build on Android.
+ifeq ($(OPENJDK_TARGET_LIBC), bionic)
+  MODULES_FILTER += jdk.hotspot.agent
+  MODULES_FILTER += jdk.jdi
+  MODULES_FILTER += jdk.jdwp.agent
+  MODULES_FILTER += jdk.jshell
+endif
+
 ################################################################################
 # Module list macros
 

@@ -41,7 +41,8 @@ int VM_Version::_variant;
 int VM_Version::_revision;
 int VM_Version::_stepping;
 
-int VM_Version::_zva_length;
+// Stays negative when the processor does not allow DC ZVA.
+int VM_Version::_zva_length = -1;
 int VM_Version::_dcache_line_size;
 int VM_Version::_icache_line_size;
 int VM_Version::_initial_sve_vector_length;

@@ -689,6 +689,11 @@ void os::init_system_properties_values() {
 
 void os::Linux::libpthread_init() {
   // Save glibc and pthread version strings.
+#ifdef __BIONIC__
+  // Android's libc has no version of its own; it belongs to the system image.
+  os::Linux::set_libc_version("bionic");
+  os::Linux::set_libpthread_version("bionic");
+#else
 #if !defined(_CS_GNU_LIBC_VERSION) || \
     !defined(_CS_GNU_LIBPTHREAD_VERSION)
   #error "glibc too old (< 2.3.2)"
@@ -712,6 +717,7 @@ void os::Linux::libpthread_init() {
   confstr(_CS_GNU_LIBPTHREAD_VERSION, str, n);
   os::Linux::set_libpthread_version(str);
 #endif
+#endif // __BIONIC__
 }
 
 /////////////////////////////////////////////////////////////////////////////
@@ -2006,6 +2012,10 @@ void * os::Linux::dll_load_in_vmthread(const char *filename, char *ebuf,
 }
 
 const char* os::Linux::dll_path(void* lib) {
+#ifdef __BIONIC__
+  // Android has no dlinfo().
+  return nullptr;
+#else
   struct link_map *lmap;
   const char* l_path = nullptr;
   assert(lib != nullptr, "dll_path parameter must not be null");
@@ -2015,6 +2025,7 @@ const char* os::Linux::dll_path(void* lib) {
     l_path = lmap->l_name;
   }
   return l_path;
+#endif
 }
 
 static unsigned count_newlines(const char* s) {
@@ -5277,7 +5288,20 @@ bool os::is_thread_cpu_time_supported() {
 // Linux doesn't yet have a (official) notion of processor sets,
 // so just return the system wide load average.
 int os::loadavg(double loadavg[], int nelem) {
+#ifdef __BIONIC__
+  // Android has getloadavg() only since version 10.
+  struct sysinfo info;
+  if (::sysinfo(&info) != 0) {
+    return -1;
+  }
+  const int count = MIN2(nelem, 3);
+  for (int i = 0; i < count; i++) {
+    loadavg[i] = info.loads[i] / (double) (1 << SI_LOAD_SHIFT);
+  }
+  return count;
+#else
   return ::getloadavg(loadavg, nelem);
+#endif
 }
 
 // Get the default path to the core file

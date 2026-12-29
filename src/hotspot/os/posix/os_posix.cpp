@@ -2028,7 +2028,17 @@ int os::fork_and_exec(const char* cmd) {
   // Note: cast is needed because posix_spawn() requires - for compatibility with ancient
   // C-code - a non-const argv/envp pointer array. But it is fine to hand in literal
   // strings and just cast the constness away. See also ProcessImpl_md.c.
+#ifdef __BIONIC__
+  // Android has posix_spawn() only since version 9, and its shell is elsewhere.
+  pid = ::fork();
+  if (pid == 0) {
+    ::execve("/system/bin/sh", (char**) argv, env);
+    ::_exit(127);
+  }
+  int rc = pid < 0 ? errno : 0;
+#else
   int rc = ::posix_spawn(&pid, "/bin/sh", nullptr, nullptr, (char**) argv, env);
+#endif
   if (rc == 0) {
     int status;
     // Wait for the child process to exit.  This returns immediately if
