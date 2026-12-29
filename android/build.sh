@@ -19,8 +19,8 @@ modules=(
   java.base java.compiler java.datatransfer java.desktop java.instrument java.logging
   java.management java.naming java.net.http java.prefs java.rmi java.scripting
   java.security.jgss java.security.sasl java.sql java.transaction.xa java.xml
-  jdk.charsets jdk.crypto.ec jdk.localedata jdk.management jdk.net jdk.unsupported
-  jdk.xml.dom jdk.zipfs
+  jdk.charsets jdk.crypto.ec jdk.httpserver jdk.localedata jdk.management jdk.net
+  jdk.unsupported jdk.xml.dom jdk.zipfs
 )
 
 tools=$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64
