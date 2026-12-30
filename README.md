@@ -1,19 +1,27 @@
-# Welcome to OpenJDK 25 Updates!
+<div align="center">
+  <img src="https://raw.githubusercontent.com/kage-industries/kage/main/apps/kage/ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="Kage logo" width="128" />
+  <img src="https://avatars.githubusercontent.com/openjdk" alt="OpenJDK logo" width="128" />
+  <h1>OpenJDK for Kage</h1>
+</div>
 
-The JDK 25 Updates project uses two GitHub repositories.
-Updates are continuously developed in the repository [jdk25u-dev](https://github.com/openjdk/jdk25u-dev). This is the repository usually targeted by contributors.
-The [jdk25u](https://github.com/openjdk/jdk25u) repository is used for rampdown of the update releases of jdk25u and only accepts critical changes that must make the next release during rampdown. (You probably do not want to target jdk25u).
+This is the Java inside [Kage](https://github.com/kage-industries/kage), a manga reader for
+Android and iOS. Kage uses it to run its server,
+[kagedesk-server](https://github.com/kage-industries/kagedesk-server).
 
-For more OpenJDK 25 updates specific information such as timelines and contribution guidelines see the [project wiki page](https://wiki.openjdk.org/display/JDKUpdates/JDK+25u/).
+It is a fork of [OpenJDK 25](https://github.com/openjdk/jdk25u) that runs inside an Android app,
+on Android 8 or newer. It has only the modules that the server needs. It is not an official
+OpenJDK build.
 
+## Changes
 
-For build instructions please see the
-[online documentation](https://openjdk.org/groups/build/doc/building.html),
-or either of these files:
+The `master` branch is an OpenJDK release plus our changes:
 
-- [doc/building.html](doc/building.html) (html version)
-- [doc/building.md](doc/building.md) (markdown version)
+- [`android/build.sh`](android/build.sh) builds Java for Android and packs the modules.
+- [`android.yml`](.github/workflows/android.yml) runs it on GitHub.
+- In the source, the changes are behind `__BIONIC__`, the name of Android's C library, or behind
+  `OPENJDK_TARGET_LIBC` in the makefiles.
 
-See <https://openjdk.org/> for more information about the OpenJDK
-Community and the JDK and see <https://bugs.openjdk.org> for JDK issue
-tracking.
+## License
+
+The license is the same as OpenJDK's, the [GNU General Public License version 2](LICENSE) with the
+Classpath Exception.

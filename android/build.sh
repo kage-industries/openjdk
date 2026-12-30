@@ -14,7 +14,7 @@ cpu=$1
 android=26 # The oldest Android version that Java runs on, as in Kage.
 version=25.0.5.1+2-kage
 
-# What Suwayomi and its extensions use.
+# What Kagedesk and its extensions use.
 modules=(
   java.base java.compiler java.datatransfer java.desktop java.instrument java.logging
   java.management java.naming java.net.http java.prefs java.rmi java.scripting

@@ -1,11 +1,11 @@
-# Builds Java for Android on each push. A tag such as android-25.0.5.1-1 also makes a
+# Builds Java for Android on each push. A tag such as v25.0.5.1-2 also makes a
 # release, which Kage downloads.
 name: Android
 
 on:
   push:
-    branches: [android]
-    tags: [android-*]
+    branches: [master]
+    tags: [v*]
 
 permissions:
   contents: write
@@ -53,4 +53,4 @@ jobs:
           gh release create "$GITHUB_REF_NAME" *.zip sha256sums.txt \
             --repo "$GITHUB_REPOSITORY" \
             --title "$GITHUB_REF_NAME" \
-            --notes "Java for Android, built from this tag with android/build.sh."
+            --notes ""
