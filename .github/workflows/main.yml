@@ -29,7 +29,7 @@ on:
   push:
     branches-ignore:
       - pr/*
-      - android
+      - master
   workflow_dispatch:
     inputs:
       platforms:
